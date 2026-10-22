@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mr Chemist | Muhammad Raheel</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Inter,Arial,sans-serif;color:#f8f3e8;background:#f7f3ea}
+button{font:inherit}
+button,a{cursor:pointer}
+#yearScreen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:35px;background:
+radial-gradient(circle at 50% 0%,#243c3b 0,#eee8d8 34%,#f7f3ea 70%)}
+.gold{color:#b28a35}
+.welcome{text-align:center;width:min(1000px,100%)}
+.mark{width:82px;height:82px;border:1px solid #b28a35;border-radius:50%;display:grid;place-items:center;margin:0 auto 22px;font-size:38px;color:#b28a35;box-shadow:0 0 45px #b28a3518}
+.brand{font-family:"Cormorant Garamond",serif;font-size:clamp(60px,9vw,104px);line-height:.85;letter-spacing:-2px}
+.byline{margin-top:17px;color:#756f63;letter-spacing:4px;text-transform:uppercase;font-size:12px}
+.choose{margin:55px 0 24px;font-family:"Cormorant Garamond",serif;font-size:25px;color:#ddd6c8}
+.years{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.year{position:relative;overflow:hidden;border:1px solid #c7a75f;border-radius:22px;padding:42px 25px;background:linear-gradient(145deg,#151b1a,#faf7ef);color:white;box-shadow:0 20px 60px #0002;transition:.3s}
+.year:before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent,#b28a350c,transparent);transform:translateX(-100%);transition:.5s}
+.year:hover{transform:translateY(-8px);border-color:#b28a35;box-shadow:0 25px 70px #000,0 0 30px #b28a3512}
+.year:hover:before{transform:translateX(100%)}
+.year .roman{font-family:"Cormorant Garamond",serif;font-size:68px;color:#b28a35}
+.year h2{font-family:"Cormorant Garamond",serif;font-size:28px;margin:4px 0}
+.year p{color:#666158;font-size:13px}
+
+#appScreen{display:none;min-height:100vh;background:#0a0d0d}
+header{height:78px;border-bottom:1px solid #ddd5c5;background:#ffffffdd;backdrop-filter:blur(15px);display:flex;align-items:center;justify-content:space-between;padding:0 28px;position:sticky;top:0;z-index:20}
+.logoSmall{font-family:"Cormorant Garamond",serif;font-size:31px;color:#eee}
+.logoSmall span{display:block;font:10px Inter,sans-serif;letter-spacing:3px;text-transform:uppercase;color:#b8b1a2;margin-top:-2px}
+.headerRight{display:flex;gap:10px;align-items:center}
+.pill{border:1px solid #5d5135;color:#b28a35;border-radius:999px;padding:8px 14px;font-size:12px}
+.menuBtn{display:none;border:1px solid #4f4735;background:#f4efe4;color:#b28a35;border-radius:10px;padding:9px 12px}
+.layout{display:flex;min-height:calc(100vh - 78px)}
+aside{width:260px;border-right:1px solid #ddd5c5;background:#fbfaf6;padding:28px 18px}
+aside .label{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:#8a8377;margin:4px 12px 15px}
+.nav{display:block;width:100%;text-align:left;border:0;background:transparent;color:#666158;padding:13px 13px;border-radius:10px;margin:3px 0}
+.nav:hover,.nav.active{background:#f0eadc;color:#b28a35}
+main{width:min(1050px,100%);padding:48px 35px;margin:auto}
+.hero{border:1px solid #d7c7a5;border-radius:25px;padding:45px;background:
+radial-gradient(circle at 90% 20%,#34504a55,transparent 35%),linear-gradient(135deg,#f2eee4,#faf7ef);box-shadow:0 25px 70px #0007}
+.eyebrow{font-size:10px;letter-spacing:4px;color:#b28a35;text-transform:uppercase}
+.hero h1{font-family:"Cormorant Garamond",serif;font-size:55px;font-weight:600;margin:10px 0}
+.hero p{color:#666158;max-width:600px;line-height:1.7}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}
+.card{border:1px solid #e3dccd;border-radius:17px;padding:23px;background:#fffdf8;transition:.25s}
+.card:hover{transform:translateY(-4px);border-color:#c7a75f}
+.card .icon{font-size:22px;color:#b28a35}.card h3{font-family:"Cormorant Garamond",serif;font-size:23px;margin:12px 0 6px}.card p{font-size:12px;color:#777064;line-height:1.5}
+.card button,.open{border:1px solid #b28a35;background:#f5efe1;color:#b28a35;padding:8px 12px;border-radius:8px;margin-top:12px}
+.content{border:1px solid #e3dccd;border-radius:20px;background:#fffdf8;padding:30px}
+.content h2{font-family:"Cormorant Garamond",serif;font-size:38px;margin:0 0 5px}.muted{color:#777064;font-size:13px;margin-bottom:22px}
+.worksheet{border-top:1px solid #e3dccd;padding:18px 0}.worksheet h3{font-family:"Cormorant Garamond",serif;font-size:24px;margin:0 0 5px}.worksheet p{font-size:12px;color:#777064}
+.open{text-decoration:none;display:inline-block}
+#mobileMenu{display:none;position:fixed;inset:0;background:#0005;z-index:50}
+.drawer{width:290px;height:100%;background:#fffdf8;border-right:1px solid #d7c7a5;padding:25px}
+.close{float:right;background:none;border:1px solid #d7c7a5;color:#b28a35;border-radius:8px;padding:5px 9px}
+@media(max-width:800px){aside{display:none}.menuBtn{display:block}.grid{grid-template-columns:1fr 1fr}main{padding:25px 18px}}
+@media(max-width:520px){.years{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.hero h1{font-size:43px}.hero{padding:30px}}
+
+/* Light luxury refinement */
+body{background:#f7f3ea}
+.year{background:linear-gradient(145deg,#fffdf8,#f2ecdf);color:#28251f}
+.year p{color:#777064}
+.mark{box-shadow:0 0 45px #b28a3518}
+#yearScreen{background:radial-gradient(circle at 50% 0%,#fffdf8 0,#f1ebdd 48%,#e6dece 100%)}
+.hero{box-shadow:0 20px 55px #6d5a3715}
+.card{box-shadow:0 7px 20px #6d5a370b}
+.drawer{box-shadow:10px 0 30px #0001}
+
+/* Readability fix: all light-luxury content uses dark text */
+body{color:#1d1d1b}
+.logoSmall{color:#1d1d1b}
+.logoSmall span{color:#5f5a50}
+.hero h1,.hero p,.card h3,.card p,.content h2,.content p,.worksheet h3,.worksheet p,.choose{color:#1d1d1b}
+.hero p,.card p,.worksheet p,.muted{color:#4f4a43}
+.nav,.nav:hover,.nav.active{color:#25231f !important}
+.year h2,.year p{color:#25231f}
+.year .roman{color:#9a7120}
+
+.card{color:#1d1d1b}
+.card button,.open{color:#9a7120}
+
+/* Stoichiometry MCQ experience — light luxury theme */
+.topic-list{display:grid;gap:10px;margin-top:22px}
+.topic-btn{width:100%;text-align:left;padding:17px;border:1px solid #e3dccd;border-radius:12px;background:#fffdf8;color:#25231f;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.topic-btn:hover,.topic-btn.selected{border-color:#b28a35;background:#f5efe1}
+.topic-btn small{display:block;color:#6f685d;margin-top:5px}
+.topic-num{color:#9a7120;font-size:12px;white-space:nowrap}
+.question{border-top:1px solid #e3dccd;padding:22px 0}
+.question h3{font-size:15px;line-height:1.65;font-weight:600;margin:0 0 14px;color:#25231f}
+.option{display:flex;gap:10px;align-items:flex-start;padding:11px 12px;border:1px solid #e3dccd;border-radius:10px;margin:8px 0;color:#343029;cursor:pointer}
+.option:has(input:checked){border-color:#b28a35;background:#f5efe1}
+.option input{accent-color:#9a7120;margin-top:4px;flex-shrink:0}
+.feedback{font-size:12px;line-height:1.6;margin-top:9px;color:#4f4a43;background:#f7f3ea;border-left:3px solid #b28a35;padding:10px 12px;border-radius:4px}
+.quiz-top{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.status{font-size:12px;color:#6f685d;border:1px solid #e3dccd;border-radius:999px;padding:7px 11px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.goldBtn{border:1px solid #b28a35;background:#f5efe1;color:#8a651a;padding:10px 15px;border-radius:8px;margin-top:12px}
+.secondary{border:1px solid #d7c7a5;background:#fffdf8;color:#4f4a43;padding:10px 15px;border-radius:8px;margin-top:12px}
+.answer-note{border:1px solid #d7c7a5;background:#f8f2e5;padding:14px;border-radius:10px;color:#3d3527;font-size:13px;line-height:1.7;margin:12px 0}
+button:disabled{opacity:.65;cursor:not-allowed}
+
+</style>
+</head>
+<body>
+
+<section id="yearScreen">
+  <div class="welcome">
+    <div class="brand">Mr <span class="gold">Chemist</span></div>
+    <div class="byline">Muhammad Raheel</div>
+    <div class="choose">Select your academic year</div>
+    <div class="years">
+      <button class="year" onclick="enter('XI')">
+        <div class="roman">XI</div><h2>First Year</h2><p>Enter First Year Chemistry</p>
+      </button>
+      <button class="year" onclick="enter('XII')">
+        <div class="roman">XII</div><h2>Second Year</h2><p>Enter Second Year Chemistry</p>
+      </button>
+    </div>
+  </div>
+</section>
+
+<section id="appScreen">
+<header>
+  <div class="logoSmall">Mr <span class="gold" style="display:inline;font-size:inherit;letter-spacing:0">Chemist</span><span>Muhammad Raheel</span></div>
+  <div class="headerRight"><div class="pill" id="yearPill">XI • FIRST YEAR</div><button class="menuBtn" onclick="mobileMenu()">☰</button></div>
+</header>
+<div class="layout">
+<aside>
+  <div class="label">Navigation</div>
+  <button class="nav active" onclick="page('home',this)">⌂ &nbsp; Home</button>
+  <button class="nav" onclick="page('mcqs',this)">◇ &nbsp; MCQs</button>
+  <button class="nav" onclick="page('worksheets',this)">▱ &nbsp; Worksheets</button>
+  <button class="nav" onclick="page('papers',this)">▤ &nbsp; Preparation Papers</button>
+  <button class="nav" onclick="page('reasons',this)">✦ &nbsp; Reasons</button>
+  <button class="nav" onclick="page('practice',this)">✎ &nbsp; Practice Questions</button>
+  <button class="nav" onclick="page('numericals',this)">∑ &nbsp; Numericals Bank</button>
+  <button class="nav" onclick="page('notes',this)">▤ &nbsp; Notes</button>
+  <button class="nav" onclick="page('more',this)">＋ &nbsp; More</button>
+</aside>
+<main id="main"></main>
+</div>
+</section>
+
+<div id="mobileMenu"><div class="drawer"><button class="close" onclick="mobileMenu()">×</button><h2 style="font-family:'Cormorant Garamond';font-size:32px;margin:55px 0 20px">Menu</h2>
+<div id="mobileNav"></div></div></div>
+
+<script>
+let year='XI', activeTopic='stoichiometry', quizSubmitted=false;
+const worksheets=[];
+const numericalBank=[
+ ["Percentage Yield","Percentage yield practice worksheet","Percentage yield.pdf"],
+ ["Mole & Avogadro's Number","Mole and Avogadro's Number practice worksheet","Mole and Avagadro's No.pdf"],
+ ["Limiting & Excess Reactants","Limiting and excess reactants practice worksheet","Limiting and excess reactants.pdf"],
+ ["Mass-Mass, Mass-Volume & Volume-Volume","Stoichiometry practice worksheet","M-M,M-V & V-V.pdf"],
+ ["Dalton's Law of Partial Pressure","Dalton's Law of Partial Pressure – Practice Questions","Dalton's Law of Partial Pressure - Practice Questions.pdf"]
+];
+const names={mcqs:"MCQs",worksheets:"Worksheets",papers:"Preparation Papers",reasons:"Reasons",practice:"Practice Questions",numericals:"Numericals Bank",notes:"Notes",more:"More"};
+const topics=[
+ {id:"stoichiometry",title:"Stoichiometry",questions:[
+  {q:"If the volume occupied by oxygen gas (O₂) at STP is 44.8 dm³, the number of molecules of O₂ in the vessel is:",opts:["3.01 × 10²³","6.02 × 10²³","12.04 × 10²³","24.08 × 10²³"],correct:[2],explain:"At STP, 22.4 dm³ of gas is 1 mole. So 44.8 dm³ is 2 moles, containing 2 × 6.02 × 10²³ = 12.04 × 10²³ molecules."},
+  {q:"The number of carbon atoms in one mole of sugar (C₁₂H₂₂O₁₁) is approximately:",opts:["6 × 10²³","24 × 10²³","60 × 10²³","72 × 10²³"],correct:[3],explain:"Each sugar molecule contains 12 carbon atoms. One mole of sugar therefore contains 12 moles of carbon atoms, approximately 72 × 10²³ atoms."},
+  {q:"In the reaction 2Na + 2H₂O → 2NaOH + H₂, if 23 g of Na reacts with excess water, the volume of H₂ liberated at STP should be:",opts:["11.2 dm³","22.4 dm³","33.6 dm³","44.8 dm³"],correct:[0],explain:"23 g Na is approximately 1 mole. The balanced equation gives 2 moles Na → 1 mole H₂, so 1 mole Na gives 0.5 mole H₂ = 11.2 dm³ at STP."},
+  {q:"Which sample contains the same number of atoms as 20 g of calcium? (Select all that apply.)",opts:["16 g S","20 g Ca","19 g K","24 g Mg"],correct:[0,1],multi:true,explain:"Using approximate molar masses, 20 g Ca is about 0.5 mole of atoms and 16 g S is also 0.5 mole of atoms. Option B also matches because it is the same calcium sample. Both A and B satisfy the wording."},
+  {q:"Which of the following statements is incorrect?",opts:["The mass of one mole of Cl₂ gas is 35.5 g.","One mole of H₂ gas contains 6.02 × 10²³ molecules of H₂.","The number of atoms in 23 g Na and 24 g Mg are equal.","One mole of O₂ at STP occupies 22.4 dm³."],correct:[0],explain:"One mole of Cl₂ has a mass of about 71 g because each Cl₂ molecule contains two chlorine atoms, each with an approximate molar mass of 35.5 g/mol."},
+  {q:"For Avogadro's number, this statement is incorrect. (Select all that apply.)",opts:["It is the number of particles in one mole of any substance.","Its numerical value is 6.02 × 10²³.","Its value changes if its temperature increases.","Its value changes if the number of moles increases."],correct:[2,3],multi:true,explain:"Avogadro's constant is fixed. Its value does not change with temperature or with the amount of substance, so both C and D are incorrect."},
+  {q:"The minimum number of moles is present in:",opts:["1 dm³ of methane gas at STP","5 dm³ of helium gas at STP","10 dm³ of hydrogen gas at STP","22.4 dm³ of chlorine gas at STP"],correct:[0],explain:"At the same temperature and pressure, the amount of gas in moles is proportional to its volume. The smallest volume listed, 1 dm³, contains the fewest moles."},
+  {q:"The number of atoms in 60 g of carbon is:",opts:["3.01 × 10²³","3.01 × 10²⁴","6.02 × 10²³","6.02 × 10²⁴"],correct:[1],explain:"Using 12 g/mol for carbon, 60 g is 5 moles. 5 × 6.02 × 10²³ = approximately 3.01 × 10²⁴ atoms."},
+  {q:"The maximum number of molecules is present in which 100 g sample of gas?",opts:["O₂","CH₄","CO₂","Cl₂"],correct:[1],explain:"For equal masses, the gas with the smallest molar mass has the greatest number of moles and molecules. CH₄ has the smallest molar mass among these options."}
+,
+  {q:"Generally, actual yield is:",opts:["Greater than theoretical yield","Less than theoretical yield","Equal to theoretical yield","Sometimes greater and sometimes less than theoretical yield"],correct:[1],explain:"Actual yield is generally less than theoretical yield because a reaction may not go to completion and some product may be lost during collection or purification."}
+ ]}
+];
+function enter(y){year=y;document.getElementById("yearScreen").style.display="none";document.getElementById("appScreen").style.display="block";document.getElementById("yearPill").textContent=y+(y==="XI"?" • FIRST YEAR":" • SECOND YEAR");page("home",document.querySelector("#appScreen .nav"))}
+function page(p,btn){
+ document.querySelectorAll("aside .nav").forEach(x=>x.classList.remove("active"));if(btn)btn.classList.add("active");
+ let main=document.getElementById("main");
+ if(p==="home"){main.innerHTML=`<div class="hero"><div class="eyebrow">${year} Chemistry</div><h1>Welcome to Mr Chemist.</h1><p>A premium learning space by Muhammad Raheel. Your course material will be placed here exactly as you provide it.</p></div><div class="grid">${Object.entries(names).filter(([k])=>k!=="more").map(([k,v])=>`<div class="card"><div class="icon">✦</div><h3>${v}</h3><p>${year} section — content will be added from your material.</p><button onclick="page('${k}')">Open</button></div>`).join("")}</div>`}
+ else if(p==="mcqs"&&year==="XI"){renderMcqs()}
+ else if(p==="worksheets"&&year==="XI"){main.innerHTML=`<div class="content"><div class="eyebrow">XI • Worksheets</div><h2>Practice Worksheets</h2><p class="muted">No worksheets have been added here yet.</p></div>`}
+ else if(p==="numericals"&&year==="XI"){main.innerHTML=`<div class="content"><div class="eyebrow">XI • Numericals Bank</div><h2>Numericals Bank</h2><p class="muted">Your numerical practice PDFs.</p>${numericalBank.map(w=>`<div class="worksheet"><h3>${w[0]}</h3><p>${w[1]}</p><a class="open" href="${encodeURIComponent(w[2])}" target="_blank" rel="noopener">Open PDF ↗</a></div>`).join("")}</div>`}
+ else{main.innerHTML=`<div class="content"><div class="eyebrow">${year} • Section</div><h2>${names[p]||"More"}</h2><p class="muted">No content has been added yet. This section is ready for the material you provide.</p></div>`}
+}
+function renderMcqs(){quizSubmitted=false;const main=document.getElementById("main");main.innerHTML=`<div class="content"><div class="eyebrow">${year} • MCQs</div><h2>Chapter 1</h2><p class="muted">Click Stoichiometry to open the full test. Your score and corrections appear only after submission.</p><div class="topic-list"><button class="topic-btn ${activeTopic==='stoichiometry'?'selected':''}" onclick="openTopic('stoichiometry')"><span><strong>Stoichiometry</strong><small>10 MCQs</small></span><span class="topic-num">OPEN ↗</span></button></div><div id="topicContent"></div></div>`;}
+function openTopic(id){activeTopic=id;renderMcqs();showTopic(id)}
+function showTopic(id){quizSubmitted=false;const t=topics.find(x=>x.id===id),box=document.getElementById("topicContent");if(!box||!t)return;if(!t.questions.length){box.innerHTML=`<div class="answer-note"><strong>${t.id} ${t.title}</strong><br>No MCQs added yet. This topic is ready for the questions you provide.</div>`;return}
+ box.innerHTML=`<div class="quiz-top" style="margin-top:28px"><div><div class="eyebrow">${t.id} • Practice test</div><h2 style="font-size:30px;margin-top:6px">${t.title}</h2></div><div class="status">${t.questions.length} question${t.questions.length===1?"":"s"}</div></div><p class="muted">Answer every question. ${t.questions.some(q=>q.multi)?"Questions marked ‘Select all that apply’ may have more than one answer. ":""}Submit the full test to see your score and corrections.</p><form id="quizForm">${t.questions.map((q,i)=>`<section class="question"><h3>${i+1}. ${q.q}</h3>${q.opts.map((o,j)=>`<label class="option"><input type="${q.multi?"checkbox":"radio"}" name="q${i}" value="${j}"><span>(${String.fromCharCode(65+j)}) ${o}</span></label>`).join("")}<div class="feedback" id="feedback${i}" hidden></div></section>`).join("")}<div class="actions"><button type="button" id="submitTestButton" class="goldBtn" onclick="gradeStoichiometryTest()">Submit full test</button><button type="button" class="secondary" onclick="resetQuiz()">Reset test</button></div><div id="scoreBox"></div></form>`}
+function gradeStoichiometryTest(){if(quizSubmitted)return;const t=topics.find(x=>x.id===activeTopic);let score=0;let answered=0;t.questions.forEach((q,i)=>{const chosen=[...document.querySelectorAll(`input[name="q${i}"]:checked`)].map(el=>Number(el.value)).sort((a,b)=>a-b);if(chosen.length)answered++;const correct=[...q.correct].sort((a,b)=>a-b);const ok=chosen.length===correct.length&&chosen.every((v,k)=>v===correct[k]);if(ok)score++;const f=document.getElementById("feedback"+i);f.hidden=false;f.innerHTML=`<strong>${ok?"Correct answer":"Review this answer"}:</strong> ${correct.map(v=>`(${String.fromCharCode(65+v)}) ${q.opts[v]}`).join("; ")}. ${q.explain}`;});quizSubmitted=true;document.querySelectorAll('#quizForm input').forEach(el=>el.disabled=true);document.getElementById("submitTestButton").disabled=true;document.getElementById("scoreBox").innerHTML=`<div class="answer-note"><strong>Test submitted — Score: ${score}/${t.questions.length}</strong><br>You answered ${answered} of ${t.questions.length} question${t.questions.length===1?"":"s"}. Review the corrections above. This version runs locally; student accounts and cross-device report saving will require the secure backend we plan to add later.</div>`}
+function resetQuiz(){showTopic(activeTopic)}
+function mobileMenu(){const m=document.getElementById("mobileMenu");m.style.display=m.style.display==="block"?"none":"block";if(m.style.display==="block")document.getElementById("mobileNav").innerHTML=[["home","⌂ Home"],...Object.entries(names).map(([k,v])=>[k,v])].map(([k,v])=>`<button class="nav" onclick="mobilePage('${k}')">${v}</button>`).join("")}
+function mobilePage(p){mobileMenu();page(p)}
+</script>
+</body>
+</html>
