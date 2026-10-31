@@ -174,7 +174,7 @@ const topics=[
   {q:"Generally, actual yield is:",opts:["Greater than theoretical yield","Less than theoretical yield","Equal to theoretical yield","Sometimes greater and sometimes less than theoretical yield"],correct:[1],explain:"Actual yield is generally less than theoretical yield because a reaction may not go to completion and some product may be lost during collection or purification."}
  ]}
 ];
-function enter(y){year=y;document.getElementById("yearScreen").style.display="none";document.getElementById("appScreen").style.display="block";document.getElementById("yearPill").textContent=y+(y==="XI"?" • FIRST YEAR":" • SECOND YEAR");page("home",document.querySelector("#appScreen .nav"))}
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>function enter(y){year=y;document.getElementById("yearScreen").style.display="none";document.getElementById("appScreen").style.display="block";document.getElementById("yearPill").textContent=y+(y==="XI"?" • FIRST YEAR":" • SECOND YEAR");page("home",document.querySelector("#appScreen .nav"))}
 function page(p,btn){
  document.querySelectorAll("aside .nav").forEach(x=>x.classList.remove("active"));if(btn)btn.classList.add("active");
  let main=document.getElementById("main");
@@ -191,7 +191,18 @@ function showTopic(id){quizSubmitted=false;const t=topics.find(x=>x.id===id),box
 function gradeStoichiometryTest(){if(quizSubmitted)return;const t=topics.find(x=>x.id===activeTopic);let score=0;let answered=0;t.questions.forEach((q,i)=>{const chosen=[...document.querySelectorAll(`input[name="q${i}"]:checked`)].map(el=>Number(el.value)).sort((a,b)=>a-b);if(chosen.length)answered++;const correct=[...q.correct].sort((a,b)=>a-b);const ok=chosen.length===correct.length&&chosen.every((v,k)=>v===correct[k]);if(ok)score++;const f=document.getElementById("feedback"+i);f.hidden=false;f.innerHTML=`<strong>${ok?"Correct answer":"Review this answer"}:</strong> ${correct.map(v=>`(${String.fromCharCode(65+v)}) ${q.opts[v]}`).join("; ")}. ${q.explain}`;});quizSubmitted=true;document.querySelectorAll('#quizForm input').forEach(el=>el.disabled=true);document.getElementById("submitTestButton").disabled=true;document.getElementById("scoreBox").innerHTML=`<div class="answer-note"><strong>Test submitted — Score: ${score}/${t.questions.length}</strong><br>You answered ${answered} of ${t.questions.length} question${t.questions.length===1?"":"s"}. Review the corrections above. This version runs locally; student accounts and cross-device report saving will require the secure backend we plan to add later.</div>`}
 function resetQuiz(){showTopic(activeTopic)}
 function mobileMenu(){const m=document.getElementById("mobileMenu");m.style.display=m.style.display==="block"?"none":"block";if(m.style.display==="block")document.getElementById("mobileNav").innerHTML=[["home","⌂ Home"],...Object.entries(names).map(([k,v])=>[k,v])].map(([k,v])=>`<button class="nav" onclick="mobilePage('${k}')">${v}</button>`).join("")}
-function mobilePage(p){mobileMenu();page(p)}
+function mobilePage(p){mobileMenu();page(p)}// --- Supabase Backend Connection ---
+const SUPABASE_URL = 'https://byjvaiwrpardpymeicwq.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_sLfVOMC95OVqGCbj1wLUgA_NXXKb7yu'; // 
+
+const supabase = window.supabase.createClient(SUPABASE_URL,sb_publishable_sLfVOMC95OVqGCbj1wLUgA_NXXKb7yu );
+
+async function testConnection() {
+  const { data, error } = await supabase.from('tests').select('*');
+  if (error) console.error('Supabase error:', error.message);
+  else console.log('Connected! Tests found:', data);
+}
+testConnection();
 </script>
 </body>
 </html>
