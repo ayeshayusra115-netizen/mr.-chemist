@@ -2,287 +2,155 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mr Chemist | Muhammad Raheel</title>
-  <meta name="google-site-verification" content="EmaMzlN7lxWbCU18hLKSrtO3OoWcLtP3lmpWmDK3pzE" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEON-2050 | Future City</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap');
-*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Inter,Arial,sans-serif;color:#f8f3e8;background:#f7f3ea}
+:root{
+  --bg:#050816;--panel:#0b1227;--text:#eef5ff;--muted:#9eafd0;
+  --cyan:#55e8ff;--pink:#ff5fd2;--lime:#a7ff83;--line:rgba(255,255,255,.1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;background:
+  radial-gradient(circle at 80% 10%,rgba(85,232,255,.12),transparent 28%),
+  radial-gradient(circle at 15% 25%,rgba(255,95,210,.09),transparent 25%),var(--bg);
+  color:var(--text);overflow-x:hidden;
+}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.25;
+background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+background-size:40px 40px;mask-image:linear-gradient(to bottom,black,transparent 80%);z-index:-1}
+a{color:inherit;text-decoration:none}
 button{font:inherit}
-button,a{cursor:pointer}
-#yearScreen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:35px;background:
-radial-gradient(circle at 50% 0%,#243c3b 0,#eee8d8 34%,#f7f3ea 70%)}
-.gold{color:#b28a35}
-.welcome{text-align:center;width:min(1000px,100%)}
-.mark{width:82px;height:82px;border:1px solid #b28a35;border-radius:50%;display:grid;place-items:center;margin:0 auto 22px;font-size:38px;color:#b28a35;box-shadow:0 0 45px #b28a3518}
-.brand{font-family:"Cormorant Garamond",serif;font-size:clamp(60px,9vw,104px);line-height:.85;letter-spacing:-2px}
-.byline{margin-top:17px;color:#756f63;letter-spacing:4px;text-transform:uppercase;font-size:12px}
-.choose{margin:55px 0 24px;font-family:"Cormorant Garamond",serif;font-size:25px;color:#ddd6c8}
-.years{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
-.year{position:relative;overflow:hidden;border:1px solid #c7a75f;border-radius:22px;padding:42px 25px;background:linear-gradient(145deg,#151b1a,#faf7ef);color:white;box-shadow:0 20px 60px #0002;transition:.3s}
-.year:before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent,#b28a350c,transparent);transform:translateX(-100%);transition:.5s}
-.year:hover{transform:translateY(-8px);border-color:#b28a35;box-shadow:0 25px 70px #000,0 0 30px #b28a3512}
-.year:hover:before{transform:translateX(100%)}
-.year .roman{font-family:"Cormorant Garamond",serif;font-size:68px;color:#b28a35}
-.year h2{font-family:"Cormorant Garamond",serif;font-size:28px;margin:4px 0}
-.year p{color:#666158;font-size:13px}
-
-#appScreen{display:none;min-height:100vh;background:#0a0d0d}
-header{height:78px;border-bottom:1px solid #ddd5c5;background:#ffffffdd;backdrop-filter:blur(15px);display:flex;align-items:center;justify-content:space-between;padding:0 28px;position:sticky;top:0;z-index:20}
-.logoSmall{font-family:"Cormorant Garamond",serif;font-size:31px;color:#eee}
-.logoSmall span{display:block;font:10px Inter,sans-serif;letter-spacing:3px;text-transform:uppercase;color:#b8b1a2;margin-top:-2px}
-.headerRight{display:flex;gap:10px;align-items:center}
-.pill{border:1px solid #5d5135;color:#b28a35;border-radius:999px;padding:8px 14px;font-size:12px}
-.menuBtn{display:none;border:1px solid #4f4735;background:#f4efe4;color:#b28a35;border-radius:10px;padding:9px 12px}
-.layout{display:flex;min-height:calc(100vh - 78px)}
-aside{width:260px;border-right:1px solid #ddd5c5;background:#fbfaf6;padding:28px 18px}
-aside .label{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:#8a8377;margin:4px 12px 15px}
-.nav{display:block;width:100%;text-align:left;border:0;background:transparent;color:#666158;padding:13px 13px;border-radius:10px;margin:3px 0}
-.nav:hover,.nav.active{background:#f0eadc;color:#b28a35}
-main{width:min(1050px,100%);padding:48px 35px;margin:auto}
-.hero{border:1px solid #d7c7a5;border-radius:25px;padding:45px;background:
-radial-gradient(circle at 90% 20%,#34504a55,transparent 35%),linear-gradient(135deg,#f2eee4,#faf7ef);box-shadow:0 25px 70px #0007}
-.eyebrow{font-size:10px;letter-spacing:4px;color:#b28a35;text-transform:uppercase}
-.hero h1{font-family:"Cormorant Garamond",serif;font-size:55px;font-weight:600;margin:10px 0}
-.hero p{color:#666158;max-width:600px;line-height:1.7}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}
-.card{border:1px solid #e3dccd;border-radius:17px;padding:23px;background:#fffdf8;transition:.25s}
-.card:hover{transform:translateY(-4px);border-color:#c7a75f}
-.card .icon{font-size:22px;color:#b28a35}.card h3{font-family:"Cormorant Garamond",serif;font-size:23px;margin:12px 0 6px}.card p{font-size:12px;color:#777064;line-height:1.5}
-.card button,.open{border:1px solid #b28a35;background:#f5efe1;color:#b28a35;padding:8px 12px;border-radius:8px;margin-top:12px}
-.content{border:1px solid #e3dccd;border-radius:20px;background:#fffdf8;padding:30px}
-.content h2{font-family:"Cormorant Garamond",serif;font-size:38px;margin:0 0 5px}.muted{color:#777064;font-size:13px;margin-bottom:22px}
-.worksheet{border-top:1px solid #e3dccd;padding:18px 0}.worksheet h3{font-family:"Cormorant Garamond",serif;font-size:24px;margin:0 0 5px}.worksheet p{font-size:12px;color:#777064}
-.open{text-decoration:none;display:inline-block}
-#mobileMenu{display:none;position:fixed;inset:0;background:#0005;z-index:50}
-.drawer{width:290px;height:100%;background:#fffdf8;border-right:1px solid #d7c7a5;padding:25px}
-.close{float:right;background:none;border:1px solid #d7c7a5;color:#b28a35;border-radius:8px;padding:5px 9px}
-@media(max-width:800px){aside{display:none}.menuBtn{display:block}.grid{grid-template-columns:1fr 1fr}main{padding:25px 18px}}
-@media(max-width:520px){.years{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.hero h1{font-size:43px}.hero{padding:30px}}
-
-/* Light luxury refinement */
-body{background:#f7f3ea}
-.year{background:linear-gradient(145deg,#fffdf8,#f2ecdf);color:#28251f}
-.year p{color:#777064}
-.mark{box-shadow:0 0 45px #b28a3518}
-#yearScreen{background:radial-gradient(circle at 50% 0%,#fffdf8 0,#f1ebdd 48%,#e6dece 100%)}
-.hero{box-shadow:0 20px 55px #6d5a3715}
-.card{box-shadow:0 7px 20px #6d5a370b}
-.drawer{box-shadow:10px 0 30px #0001}
-
-/* Readability fix: all light-luxury content uses dark text */
-body{color:#1d1d1b}
-.logoSmall{color:#1d1d1b}
-.logoSmall span{color:#5f5a50}
-.hero h1,.hero p,.card h3,.card p,.content h2,.content p,.worksheet h3,.worksheet p,.choose{color:#1d1d1b}
-.hero p,.card p,.worksheet p,.muted{color:#4f4a43}
-.nav,.nav:hover,.nav.active{color:#25231f !important}
-.year h2,.year p{color:#25231f}
-.year .roman{color:#9a7120}
-
-.card{color:#1d1d1b}
-.card button,.open{color:#9a7120}
-
-/* Stoichiometry MCQ experience — light luxury theme */
-.topic-list{display:grid;gap:10px;margin-top:22px}
-.topic-btn{width:100%;text-align:left;padding:17px;border:1px solid #e3dccd;border-radius:12px;background:#fffdf8;color:#25231f;display:flex;justify-content:space-between;gap:12px;align-items:center}
-.topic-btn:hover,.topic-btn.selected{border-color:#b28a35;background:#f5efe1}
-.topic-btn small{display:block;color:#6f685d;margin-top:5px}
-.topic-num{color:#9a7120;font-size:12px;white-space:nowrap}
-.question{border-top:1px solid #e3dccd;padding:22px 0}
-.question h3{font-size:15px;line-height:1.65;font-weight:600;margin:0 0 14px;color:#25231f}
-.option{display:flex;gap:10px;align-items:flex-start;padding:11px 12px;border:1px solid #e3dccd;border-radius:10px;margin:8px 0;color:#343029;cursor:pointer}
-.option:has(input:checked){border-color:#b28a35;background:#f5efe1}
-.option input{accent-color:#9a7120;margin-top:4px;flex-shrink:0}
-.feedback{font-size:12px;line-height:1.6;margin-top:9px;color:#4f4a43;background:#f7f3ea;border-left:3px solid #b28a35;padding:10px 12px;border-radius:4px}
-.quiz-top{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
-.status{font-size:12px;color:#6f685d;border:1px solid #e3dccd;border-radius:999px;padding:7px 11px}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
-.goldBtn{border:1px solid #b28a35;background:#f5efe1;color:#8a651a;padding:10px 15px;border-radius:8px;margin-top:12px}
-.secondary{border:1px solid #d7c7a5;background:#fffdf8;color:#4f4a43;padding:10px 15px;border-radius:8px;margin-top:12px}
-.answer-note{border:1px solid #d7c7a5;background:#f8f2e5;padding:14px;border-radius:10px;color:#3d3527;font-size:13px;line-height:1.7;margin:12px 0}
-button:disabled{opacity:.65;cursor:not-allowed}
-
+.nav{position:fixed;top:16px;left:50%;transform:translateX(-50%);width:min(1120px,92%);
+display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border:1px solid var(--line);
+background:rgba(5,8,22,.72);backdrop-filter:blur(18px);border-radius:18px;z-index:20}
+.logo{font-weight:900;letter-spacing:.08em}.logo span{color:var(--cyan)}
+.navlinks{display:flex;gap:18px;color:var(--muted);font-size:.9rem}.navlinks a:hover{color:white}
+.live{display:flex;align-items:center;gap:7px;font-size:.78rem;color:var(--lime)}.dot{width:7px;height:7px;background:var(--lime);border-radius:50%;box-shadow:0 0 12px var(--lime)}
+.hero{min-height:100vh;display:grid;place-items:center;padding:130px 6% 70px;position:relative}
+.hero-inner{width:min(1200px,100%);text-align:center}
+.badge{display:inline-flex;gap:8px;align-items:center;padding:8px 13px;border:1px solid rgba(85,232,255,.3);background:rgba(85,232,255,.06);border-radius:999px;color:var(--cyan);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase}
+h1{font-size:clamp(3.4rem,9vw,8.7rem);line-height:.86;letter-spacing:-.07em;margin:22px auto;max-width:1050px}
+.gradient{background:linear-gradient(100deg,var(--cyan),white 42%,var(--pink));-webkit-background-clip:text;color:transparent}
+.hero p{max-width:680px;margin:auto;color:var(--muted);font-size:1.05rem;line-height:1.7}
+.actions{display:flex;justify-content:center;gap:12px;margin:30px 0 55px;flex-wrap:wrap}
+.btn{padding:13px 18px;border-radius:12px;border:1px solid var(--line);background:#101a35;color:white;cursor:pointer;transition:.25s}
+.btn.primary{background:linear-gradient(135deg,var(--cyan),#6376ff);color:#04101a;border:0;font-weight:800}
+.btn:hover{transform:translateY(-3px);box-shadow:0 12px 35px rgba(85,232,255,.18)}
+.city{height:260px;max-width:1050px;margin:auto;position:relative;display:flex;align-items:end;justify-content:center;gap:7px;overflow:hidden}
+.city:after{content:"";position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--cyan),transparent);box-shadow:0 0 25px var(--cyan)}
+.building{width:clamp(25px,5vw,65px);background:linear-gradient(180deg,#142548,#080d1d);border:1px solid #243a61;position:relative;animation:float 5s ease-in-out infinite}
+.building:before{content:"";position:absolute;inset:10px 8px;background:repeating-linear-gradient(to bottom,rgba(85,232,255,.7) 0 3px,transparent 3px 17px);opacity:.6}
+.b1{height:100px}.b2{height:165px}.b3{height:125px}.b4{height:205px}.b5{height:145px}.b6{height:230px}.b7{height:175px}.b8{height:115px}
+.b4,.b6{box-shadow:0 0 35px rgba(85,232,255,.1)}
+@keyframes float{50%{transform:translateY(-5px)}}
+section{padding:95px 6%}.wrap{width:min(1120px,100%);margin:auto}
+.section-head{display:flex;justify-content:space-between;gap:30px;align-items:end;margin-bottom:30px}
+.kicker{color:var(--cyan);font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;font-weight:800}
+h2{font-size:clamp(2rem,5vw,4rem);letter-spacing:-.05em;margin-top:8px}.section-head p{max-width:450px;color:var(--muted);line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{border:1px solid var(--line);background:linear-gradient(145deg,rgba(17,27,54,.9),rgba(7,12,28,.8));padding:24px;border-radius:22px;min-height:220px;transition:.3s;position:relative;overflow:hidden}
+.card:hover{transform:translateY(-7px);border-color:rgba(85,232,255,.35)}
+.icon{font-size:2rem;margin-bottom:25px}.card h3{font-size:1.2rem;margin-bottom:9px}.card p{color:var(--muted);line-height:1.6;font-size:.92rem}
+.statbar{margin-top:18px;height:5px;background:#19233c;border-radius:99px;overflow:hidden}.fill{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--pink));transition:width 1.4s ease}
+.dashboard{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}.bigcard{min-height:390px}
+.map{height:280px;border:1px solid var(--line);border-radius:18px;position:relative;overflow:hidden;background:
+linear-gradient(35deg,transparent 48%,rgba(85,232,255,.15) 49% 51%,transparent 52%),
+linear-gradient(145deg,transparent 48%,rgba(255,95,210,.13) 49% 51%,transparent 52%),#080f21}
+.node{position:absolute;width:12px;height:12px;border-radius:50%;background:var(--cyan);box-shadow:0 0 20px var(--cyan);animation:pulse 1.8s infinite}
+.n1{left:19%;top:65%}.n2{left:43%;top:32%}.n3{left:72%;top:60%}.n4{left:62%;top:20%}.n5{left:82%;top:35%}
+@keyframes pulse{50%{transform:scale(1.7);opacity:.5}}
+.mini{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:15px}.metric{padding:16px;border-radius:15px;background:#0d1730;border:1px solid var(--line)}.metric b{font-size:1.5rem}.metric small{display:block;color:var(--muted);margin-top:4px}
+.timeline{display:grid;gap:12px}.event{display:flex;gap:15px;align-items:center;padding:17px;border:1px solid var(--line);border-radius:15px;background:#0b1329}.year{font-weight:900;color:var(--cyan);min-width:55px}.event span{color:var(--muted)}
+footer{padding:60px 6%;border-top:1px solid var(--line);text-align:center;color:var(--muted)}footer strong{color:white}
+.toast{position:fixed;right:20px;bottom:20px;padding:14px 17px;background:#101a35;border:1px solid rgba(85,232,255,.3);border-radius:14px;transform:translateY(130px);transition:.3s;z-index:30}.toast.show{transform:translateY(0)}
+@media(max-width:800px){.navlinks{display:none}.grid,.dashboard{grid-template-columns:1fr}.section-head{display:block}.section-head p{margin-top:12px}.hero{padding-top:120px}.city{height:190px}}
 </style>
 </head>
 <body>
+<nav class="nav">
+  <a class="logo" href="#top">NEON<span>2050</span></a>
+  <div class="navlinks"><a href="#city">City</a><a href="#systems">Systems</a><a href="#dashboard">Dashboard</a><a href="#timeline">Timeline</a></div>
+  <div class="live"><i class="dot"></i> CITY ONLINE</div>
+</nav>
 
-<section id="yearScreen">
-  <div class="welcome">
-    <div class="brand">Mr <span class="gold">Chemist</span></div>
-    <div class="byline">Muhammad Raheel</div>
-    <div class="choose">Select your academic year</div>
-    <div class="years">
-      <button class="year" onclick="enter('XI')">
-        <div class="roman">XI</div><h2>First Year</h2><p>Enter First Year Chemistry</p>
-      </button>
-      <button class="year" onclick="enter('XII')">
-        <div class="roman">XII</div><h2>Second Year</h2><p>Enter Second Year Chemistry</p>
-      </button>
+<header class="hero" id="top">
+  <div class="hero-inner">
+    <div class="badge">◉ LIVE FROM EARTH · 14 AUG 2050</div>
+    <h1>WELCOME TO<br><span class="gradient">TOMORROW.</span></h1>
+    <p>A living concept for a city where clean energy, intelligent infrastructure and people work together. Explore the systems powering the world's next generation.</p>
+    <div class="actions"><a class="btn primary" href="#city">Explore the city ↓</a><button class="btn" id="mode">⚡ Activate city pulse</button></div>
+    <div class="city">
+      <div class="building b1"></div><div class="building b3"></div><div class="building b2"></div><div class="building b5"></div>
+      <div class="building b4"></div><div class="building b7"></div><div class="building b6"></div><div class="building b8"></div>
     </div>
   </div>
-</section>
-
-<section id="appScreen">
-<header>
-  <div class="logoSmall">Mr <span class="gold" style="display:inline;font-size:inherit;letter-spacing:0">Chemist</span><span>Muhammad Raheel</span></div>
-  <div class="headerRight"><div class="pill" id="yearPill">XI • FIRST YEAR</div><button class="menuBtn" onclick="mobileMenu()">☰</button></div>
 </header>
-<div class="layout">
-<aside>
-  <div class="label">Navigation</div>
-  <button class="nav active" onclick="page('home',this)">⌂ &nbsp; Home</button>
-  <button class="nav" onclick="page('mcqs',this)">◇ &nbsp; MCQs</button>
-  <button class="nav" onclick="page('worksheets',this)">▱ &nbsp; Worksheets</button>
-  <button class="nav" onclick="page('papers',this)">▤ &nbsp; Preparation Papers</button>
-  <button class="nav" onclick="page('reasons',this)">✦ &nbsp; Reasons</button>
-  <button class="nav" onclick="page('practice',this)">✎ &nbsp; Practice Questions</button>
-  <button class="nav" onclick="page('numericals',this)">∑ &nbsp; Numericals Bank</button>
-  <button class="nav" onclick="page('notes',this)">▤ &nbsp; Notes</button>
-  <button class="nav" onclick="page('more',this)">＋ &nbsp; More</button>
-</aside>
-<main id="main"></main>
-</div>
-</section>
 
-<div id="mobileMenu"><div class="drawer"><button class="close" onclick="mobileMenu()">×</button><h2 style="font-family:'Cormorant Garamond';font-size:32px;margin:55px 0 20px">Menu</h2>
-<div id="mobileNav"></div></div></div>
+<section id="city"><div class="wrap">
+  <div class="section-head"><div><div class="kicker">01 / The concept</div><h2>A city that thinks.</h2></div><p>Every street, building and transit line is connected to a shared intelligence layer—designed to make urban life safer, cleaner and more human.</p></div>
+  <div class="grid">
+    <article class="card"><div class="icon">🤖</div><h3>City AI</h3><p>Predictive systems balance traffic, power and public services in real time while keeping people in control.</p><div class="statbar"><div class="fill" data-width="94%"></div></div></article>
+    <article class="card"><div class="icon">🌱</div><h3>Living Architecture</h3><p>Buildings grow food, capture rainwater and turn sunlight into energy directly where it is used.</p><div class="statbar"><div class="fill" data-width="87%"></div></div></article>
+    <article class="card"><div class="icon">🚄</div><h3>Zero-Emission Transit</h3><p>Autonomous electric rail and skyways connect every district without adding exhaust to the air.</p><div class="statbar"><div class="fill" data-width="98%"></div></div></article>
+  </div>
+</div></section>
 
-<!-- Supabase JS Client Library CDN -->
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<section id="systems"><div class="wrap">
+  <div class="section-head"><div><div class="kicker">02 / Core systems</div><h2>Built for life.</h2></div><p>Five connected systems keep the city moving while its environmental footprint approaches zero.</p></div>
+  <div class="grid">
+    <article class="card"><div class="icon">⚡</div><h3>Fusion + Solar Grid</h3><p>Distributed generation makes neighborhoods energy independent and resilient.</p></article>
+    <article class="card"><div class="icon">💧</div><h3>Closed Water Loop</h3><p>Smart purification and rain capture continuously recycle urban water.</p></article>
+    <article class="card"><div class="icon">🧬</div><h3>Bio Districts</h3><p>Vertical forests and algae walls clean air while creating cooler microclimates.</p></article>
+    <article class="card"><div class="icon">🛰️</div><h3>Orbital Network</h3><p>Low-orbit satellites connect emergency services and remote communities.</p></article>
+    <article class="card"><div class="icon">🏠</div><h3>Adaptive Homes</h3><p>Rooms automatically adjust lighting, temperature and energy use to residents.</p></article>
+    <article class="card"><div class="icon">🛡️</div><h3>Safe by Design</h3><p>Privacy-first sensors detect hazards without turning public life into surveillance.</p></article>
+  </div>
+</div></section>
+
+<section id="dashboard"><div class="wrap">
+  <div class="section-head"><div><div class="kicker">03 / Live command</div><h2>City pulse.</h2></div><p>Tap the pulse button above to simulate a city-wide energy surge.</p></div>
+  <div class="dashboard">
+    <article class="card bigcard"><div class="kicker">METRO NETWORK / LIVE MAP</div><div class="map"><span class="node n1"></span><span class="node n2"></span><span class="node n3"></span><span class="node n4"></span><span class="node n5"></span></div></article>
+    <article class="card bigcard"><div class="kicker">SYSTEM STATUS</div><div class="mini">
+      <div class="metric"><b id="air">98%</b><small>Air quality</small></div>
+      <div class="metric"><b>100%</b><small>Renewable grid</small></div>
+      <div class="metric"><b id="traffic">12%</b><small>Traffic load</small></div>
+      <div class="metric"><b>24°C</b><small>City average</small></div>
+    </div><div style="margin-top:22px;color:var(--muted);line-height:1.7">● <b style="color:var(--lime)">All systems nominal.</b><br>Next solar storage peak: 18:42<br>Transit capacity: 91% available</div></article>
+  </div>
+</div></section>
+
+<section id="timeline"><div class="wrap">
+  <div class="section-head"><div><div class="kicker">04 / How we got here</div><h2>The road to 2050.</h2></div><p>Tomorrow is not one invention. It's thousands of better decisions stacked together.</p></div>
+  <div class="timeline">
+    <div class="event"><div class="year">2026</div><div><b>Foundation</b><br><span>Clean infrastructure becomes the default design goal.</span></div></div>
+    <div class="event"><div class="year">2035</div><div><b>Connected</b><br><span>Neighborhood energy and transport networks synchronize.</span></div></div>
+    <div class="event"><div class="year">2042</div><div><b>Regenerative</b><br><span>Cities begin producing more clean resources than they consume.</span></div></div>
+    <div class="event"><div class="year">2050</div><div><b>Human-first future</b><br><span>Technology fades into the background—and life takes center stage.</span></div></div>
+  </div>
+</div></section>
+
+<footer><strong>NEON-2050</strong> · A concept for the city we choose to build.<br><span>Designed for the future. Built for people. ✦</span></footer>
+<div class="toast" id="toast">⚡ CITY PULSE ACTIVATED — systems synchronized.</div>
 
 <script>
-let year='XI', activeTopic='stoichiometry', quizSubmitted=false;
-const worksheets=[];
-const numericalBank=[
-  ["Percentage Yield","Percentage yield practice worksheet","Percentage yield.pdf"],
-  ["Mole & Avogadro's Number","Mole and Avogadro's Number practice worksheet","Mole and Avagadro's No.pdf"],
-  ["Limiting & Excess Reactants","Limiting and excess reactants practice worksheet","Limiting and excess reactants.pdf"],
-  ["Mass-Mass, Mass-Volume & Volume-Volume","Stoichiometry practice worksheet","M-M,M-V & V-V.pdf"],
-  ["Dalton's Law of Partial Pressure","Dalton's Law of Partial Pressure – Practice Questions","Dalton's Law of Partial Pressure - Practice Questions.pdf"]
-];
-const names={mcqs:"MCQs",worksheets:"Worksheets",papers:"Preparation Papers",reasons:"Reasons",practice:"Practice Questions",numericals:"Numericals Bank",notes:"Notes",more:"More"};
-const topics=[
-  {id:"stoichiometry",title:"Stoichiometry",questions:[
-   {q:"If the volume occupied by oxygen gas (O₂) at STP is 44.8 dm³, the number of molecules of O₂ in the vessel is:",opts:["3.01 × 10²³","6.02 × 10²³","12.04 × 10²³","24.08 × 10²³"],correct:[2],explain:"At STP, 22.4 dm³ of gas is 1 mole. So 44.8 dm³ is 2 moles, containing 2 × 6.02 × 10²³ = 12.04 × 10²³ molecules."},
-   {q:"The number of carbon atoms in one mole of sugar (C₁₂H₂₂O₁₁) is approximately:",opts:["6 × 10²³","24 × 10²³","60 × 10²³","72 × 10²³"],correct:[3],explain:"Each sugar molecule contains 12 carbon atoms. One mole of sugar therefore contains 12 moles of carbon atoms, approximately 72 × 10²³ atoms."},
-   {q:"In the reaction 2Na + 2H₂O → 2NaOH + H₂, if 23 g of Na reacts with excess water, the volume of H₂ liberated at STP should be:",opts:["11.2 dm³","22.4 dm³","33.6 dm³","44.8 dm³"],correct:[0],explain:"23 g Na is approximately 1 mole. The balanced equation gives 2 moles Na → 1 mole H₂, so 1 mole Na gives 0.5 mole H₂ = 11.2 dm³ at STP."},
-   {q:"Which sample contains the same number of atoms as 20 g of calcium? (Select all that apply.)",opts:["16 g S","20 g Ca","19 g K","24 g Mg"],correct:[0,1],multi:true,explain:"Using approximate molar masses, 20 g Ca is about 0.5 mole of atoms and 16 g S is also 0.5 mole of atoms. Option B also matches because it is the same calcium sample. Both A and B satisfy the wording."},
-   {q:"Which of the following statements is incorrect?",opts:["The mass of one mole of Cl₂ gas is 35.5 g.","One mole of H₂ gas contains 6.02 × 10²³ molecules of H₂.","The number of atoms in 23 g Na and 24 g Mg are equal.","One mole of O₂ at STP occupies 22.4 dm³."],correct:[0],explain:"One mole of Cl₂ has a mass of about 71 g because each Cl₂ molecule contains two chlorine atoms, each with an approximate molar mass of 35.5 g/mol."},
-   {q:"For Avogadro's number, this statement is incorrect. (Select all that apply.)",opts:["It is the number of particles in one mole of any substance.","Its numerical value is 6.02 × 10²³.","Its value changes if its temperature increases.","Its value changes if the number of moles increases."],correct:[2,3],multi:true,explain:"Avogadro's constant is fixed. Its value does not change with temperature or with the amount of substance, so both C and D are incorrect."},
-   {q:"The minimum number of moles is present in:",opts:["1 dm³ of methane gas at STP","5 dm³ of helium gas at STP","10 dm³ of hydrogen gas at STP","22.4 dm³ of chlorine gas at STP"],correct:[0],explain:"At the same temperature and pressure, the amount of gas in moles is proportional to its volume. The smallest volume listed, 1 dm³, contains the fewest moles."},
-   {q:"The number of atoms in 60 g of carbon is:",opts:["3.01 × 10²³","3.01 × 10²⁴","6.02 × 10²³","6.02 × 10²⁴"],correct:[1],explain:"Using 12 g/mol for carbon, 60 g is 5 moles. 5 × 6.02 × 10²³ = approximately 3.01 × 10²⁴ atoms."},
-   {q:"The maximum number of molecules is present in which 100 g sample of gas?",opts:["O₂","CH₄","CO₂","Cl₂"],correct:[1],explain:"For equal masses, the gas with the smallest molar mass has the greatest number of moles and molecules. CH₄ has the smallest molar mass among these options."},
-   {q:"Generally, actual yield is:",opts:["Greater than theoretical yield","Less than theoretical yield","Equal to theoretical yield","Sometimes greater and sometimes less than theoretical yield"],correct:[1],explain:"Actual yield is generally less than theoretical yield because a reaction may not go to completion and some product may be lost during collection or purification."}
-  ]}
-];
+const fills=document.querySelectorAll('.fill');
+const observer=new IntersectionObserver(entries=>{
+ entries.forEach(e=>{if(e.isIntersecting){e.target.style.width=e.target.dataset.width;observer.unobserve(e.target)}})
+},{threshold:.4});
+fills.forEach(f=>observer.observe(f));
 
-function enter(y){
-  year=y;
-  document.getElementById("yearScreen").style.display="none";
-  document.getElementById("appScreen").style.display="block";
-  document.getElementById("yearPill").textContent=y+(y==="XI"?" • FIRST YEAR":" • SECOND YEAR");
-  page("home",document.querySelector("#appScreen .nav"));
-}
-
-function page(p,btn){
-  document.querySelectorAll("aside .nav").forEach(x=>x.classList.remove("active"));
-  if(btn)btn.classList.add("active");
-  let main=document.getElementById("main");
-  if(p==="home"){
-    main.innerHTML=`<div class="hero"><div class="eyebrow">${year} Chemistry</div><h1>Welcome to Mr Chemist.</h1><p>A premium learning space by Muhammad Raheel. Your course material will be placed here exactly as you provide it.</p></div><div class="grid">${Object.entries(names).filter(([k])=>k!=="more").map(([k,v])=>`<div class="card"><div class="icon">✦</div><h3>${v}</h3><p>${year} section — content will be added from your material.</p><button onclick="page('${k}')">Open</button></div>`).join("")}</div>`;
-  } else if(p==="mcqs"&&year==="XI"){
-    renderMcqs();
-  } else if(p==="worksheets"&&year==="XI"){
-    main.innerHTML=`<div class="content"><div class="eyebrow">XI • Worksheets</div><h2>Practice Worksheets</h2><p class="muted">No worksheets have been added here yet.</p></div>`;
-  } else if(p==="numericals"&&year==="XI"){
-    main.innerHTML=`<div class="content"><div class="eyebrow">XI • Numericals Bank</div><h2>Numericals Bank</h2><p class="muted">Your numerical practice PDFs.</p>${numericalBank.map(w=>`<div class="worksheet"><h3>${w[0]}</h3><p>${w[1]}</p><a class="open" href="${encodeURIComponent(w[2])}" target="_blank" rel="noopener">Open PDF ↗</a></div>`).join("")}</div>`;
-  } else {
-    main.innerHTML=`<div class="content"><div class="eyebrow">${year} • Section</div><h2>${names[p]||"More"}</h2><p class="muted">No content has been added yet. This section is ready for the material you provide.</p></div>`;
-  }
-}
-
-function renderMcqs(){
-  quizSubmitted=false;
-  const main=document.getElementById("main");
-  main.innerHTML=`<div class="content"><div class="eyebrow">${year} • MCQs</div><h2>Chapter 1</h2><p class="muted">Click Stoichiometry to open the full test. Your score and corrections appear only after submission.</p><div class="topic-list"><button class="topic-btn ${activeTopic==='stoichiometry'?'selected':''}" onclick="openTopic('stoichiometry')"><span><strong>Stoichiometry</strong><small>10 MCQs</small></span><span class="topic-num">OPEN ↗</span></button></div><div id="topicContent"></div></div>`;
-}
-
-function openTopic(id){
-  activeTopic=id;
-  renderMcqs();
-  showTopic(id);
-}
-
-function showTopic(id){
-  quizSubmitted=false;
-  const t=topics.find(x=>x.id===id),box=document.getElementById("topicContent");
-  if(!box||!t)return;
-  if(!t.questions.length){
-    box.innerHTML=`<div class="answer-note"><strong>${t.id} ${t.title}</strong><br>No MCQs added yet. This topic is ready for the questions you provide.</div>`;
-    return;
-  }
-  box.innerHTML=`<div class="quiz-top" style="margin-top:28px"><div><div class="eyebrow">${t.id} • Practice test</div><h2 style="font-size:30px;margin-top:6px">${t.title}</h2></div><div class="status">${t.questions.length} question${t.questions.length===1?"":"s"}</div></div><p class="muted">Answer every question. ${t.questions.some(q=>q.multi)?"Questions marked ‘Select all that apply’ may have more than one answer. ":""}Submit the full test to see your score and corrections.</p><form id="quizForm">${t.questions.map((q,i)=>`<section class="question"><h3>${i+1}. ${q.q}</h3>${q.opts.map((o,j)=>`<label class="option"><input type="${q.multi?"checkbox":"radio"}" name="q${i}" value="${j}"><span>(${String.fromCharCode(65+j)}) ${o}</span></label>`).join("")}<div class="feedback" id="feedback${i}" hidden></div></section>`).join("")}<div class="actions"><button type="button" id="submitTestButton" class="goldBtn" onclick="gradeStoichiometryTest()">Submit full test</button><button type="button" class="secondary" onclick="resetQuiz()">Reset test</button></div><div id="scoreBox"></div></form>`;
-}
-
-function gradeStoichiometryTest(){
-  if(quizSubmitted)return;
-  const t=topics.find(x=>x.id===activeTopic);
-  let score=0;
-  let answered=0;
-  t.questions.forEach((q,i)=>{
-    const chosen=[...document.querySelectorAll(`input[name="q${i}"]:checked`)].map(el=>Number(el.value)).sort((a,b)=>a-b);
-    if(chosen.length)answered++;
-    const correct=[...q.correct].sort((a,b)=>a-b);
-    const ok=chosen.length===correct.length&&chosen.every((v,k)=>v===correct[k]);
-    if(ok)score++;
-    const f=document.getElementById("feedback"+i);
-    f.hidden=false;
-    f.innerHTML=`<strong>${ok?"Correct answer":"Review this answer"}:</strong> ${correct.map(v=>`(${String.fromCharCode(65+v)}) ${q.opts[v]}`).join("; ")}. ${q.explain}`;
-  });
-  quizSubmitted=true;
-  document.querySelectorAll('#quizForm input').forEach(el=>el.disabled=true);
-  document.getElementById("submitTestButton").disabled=true;
-  document.getElementById("scoreBox").innerHTML=`<div class="answer-note"><strong>Test submitted — Score: ${score}/${t.questions.length}</strong><br>You answered ${answered} of ${t.questions.length} question${t.questions.length===1?"":"s"}. Review the corrections above. This version runs locally; student accounts and cross-device report saving will require the secure backend we plan to add later.</div>`;
-}
-
-function resetQuiz(){
-  showTopic(activeTopic);
-}
-
-function mobileMenu(){
-  const m=document.getElementById("mobileMenu");
-  m.style.display=m.style.display==="block"?"none":"block";
-  if(m.style.display==="block")document.getElementById("mobileNav").innerHTML=[["home","⌂ Home"],...Object.entries(names).map(([k,v])=>[k,v])].map(([k,v])=>`<button class="nav" onclick="mobilePage('${k}')">${v}</button>`).join("");
-}
-
-function mobilePage(p){
-  mobileMenu();
-  page(p);
-}
-
-// --- Supabase Backend Connection ---
-const SUPABASE_URL = 'https://byjvaiwrpardpymeicwq.supabase.co';
-const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_sLfVOMC95OVqGCbj1wLUgA_NXXKb7yu';
-
-const supabase = window.supabase.createClient(sb_publishable_sLfVOMC95OVqGCbj1wLUgA_NXXKb7yu);
-
-async function testConnection() {
-  const { data, error } = await supabase.from('tests').select('*');
-  if (error) console.error('Supabase error:', error.message);
-  else console.log('Connected! Tests found:', data);
-}
-testConnection();
+const mode=document.getElementById('mode'),toast=document.getElementById('toast');
+mode.addEventListener('click',()=>{
+ document.body.animate([{filter:'brightness(1)'},{filter:'brightness(1.35)'},{filter:'brightness(1)'}],{duration:900});
+ document.querySelectorAll('.node').forEach(n=>n.style.animationDuration='.65s');
+ document.getElementById('traffic').textContent='7%';
+ document.getElementById('air').textContent='99%';
+ toast.classList.add('show'); setTimeout(()=>toast.classList.remove('show'),2600);
+});
 </script>
 </body>
 </html>
- 
-  
-  
-    
 
-
-
-
-
-   
