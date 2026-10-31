@@ -147,7 +147,7 @@ button:disabled{opacity:.65;cursor:not-allowed}
 
 <div id="mobileMenu"><div class="drawer"><button class="close" onclick="mobileMenu()">×</button><h2 style="font-family:'Cormorant Garamond';font-size:32px;margin:55px 0 20px">Menu</h2>
 <div id="mobileNav"></div></div></div>
-
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 let year='XI', activeTopic='stoichiometry', quizSubmitted=false;
 const worksheets=[];
@@ -192,6 +192,14 @@ function gradeStoichiometryTest(){if(quizSubmitted)return;const t=topics.find(x=
 function resetQuiz(){showTopic(activeTopic)}
 function mobileMenu(){const m=document.getElementById("mobileMenu");m.style.display=m.style.display==="block"?"none":"block";if(m.style.display==="block")document.getElementById("mobileNav").innerHTML=[["home","⌂ Home"],...Object.entries(names).map(([k,v])=>[k,v])].map(([k,v])=>`<button class="nav" onclick="mobilePage('${k}')">${v}</button>`).join("")}
 function mobilePage(p){mobileMenu();page(p)}
+// SUPABASE CONNECTION
+const SUPABASE_URL = "https://byjvaiwrpardpymeicwq.supabase.co/rest/v1/";
+const SUPABASE_KEY = "sb_publishable_sLfVOMC95OVqGCbj1wLUgA_NXXKb7yu";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
 </script>
 </body>
 </html>
