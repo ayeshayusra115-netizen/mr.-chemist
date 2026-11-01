@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mr. Chemist – Teacher Dashboard</title>
+<style>
+  :root{
+    --bg:#f3f6f4; --ink:#14231d; --muted:#5d6f66; --line:#d5dfda;
+    --panel:#ffffff; --accent:#0f6b4f; --accent-ink:#ffffff; --warn:#a33a2b;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#0f1714; --ink:#e6efea; --muted:#93a79d; --line:#28372f;
+           --panel:#16211c; --accent:#4cc79b; --accent-ink:#06150f; --warn:#ff9c8a; }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font-family:Georgia,"Times New Roman",serif;line-height:1.5}
+  .wrap{max-width:960px;margin:0 auto;padding:24px 16px 64px}
+  h1{font-size:1.7rem;margin:0 0 4px}
+  h2{font-size:1.1rem;margin:32px 0 10px}
+  p.sub{margin:0;color:var(--muted)}
+  .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  button{font:inherit;background:var(--accent);color:var(--accent-ink);border:0;
+         padding:10px 16px;border-radius:6px;cursor:pointer}
+  button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+  button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+  input{font:inherit;width:100%;padding:10px;margin:4px 0 12px;border:1px solid var(--line);
+        border-radius:6px;background:var(--panel);color:var(--ink)}
+  .login{max-width:360px;margin:64px auto;background:var(--panel);padding:24px;
+         border:1px solid var(--line);border-radius:8px}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:20px}
+  .stat{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px 16px}
+  .stat b{display:block;font-size:2rem;line-height:1.1}
+  .stat span{color:var(--muted);font-size:.9rem}
+  .scroll{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:8px}
+  table{width:100%;border-collapse:collapse;min-width:520px}
+  th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line)}
+  th{font-weight:normal;color:var(--muted);font-size:.9rem}
+  tr:last-child td{border-bottom:0}
+  .msg{color:var(--warn);min-height:1.4em}
+  .empty{padding:16px;color:var(--muted)}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<section id="loginView" class="login" hidden>
+  <h1>Teacher login</h1>
+  <p class="sub">Use the same account you use on Mr. Chemist.</p>
+  <label for="email">Email</label>
+  <input id="email" type="email" autocomplete="username">
+  <label for="password">Password</label>
+  <input id="password" type="password" autocomplete="current-password">
+  <button id="loginBtn">Log in</button>
+  <p id="loginMsg" class="msg" role="alert"></p>
+</section>
+
+<!-- DASHBOARD -->
+<main id="dashView" class="wrap" hidden>
+  <div class="bar">
+    <div>
+      <h1>Mr. Chemist dashboard</h1>
+      <p class="sub" id="welcome"></p>
+    </div>
+    <div>
+      <a href="index.html"><button class="ghost" type="button">Back to site</button></a>
+      <button id="logoutBtn" class="ghost" type="button">Log out</button>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><b id="sStudents">–</b><span>Students</span></div>
+    <div class="stat"><b id="sTests">–</b><span>Tests</span></div>
+    <div class="stat"><b id="sSubs">–</b><span>Submissions</span></div>
+    <div class="stat"><b id="sAvg">–</b><span>Average score</span></div>
+  </div>
+
+  <h2>Average score per test</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>Test</th><th>Subject</th><th>Submissions</th><th>Average</th></tr></thead>
+    <tbody id="perTest"></tbody>
+  </table></div>
+
+  <h2>Recent submissions</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>Student</th><th>Test</th><th>Score</th><th>Submitted</th></tr></thead>
+    <tbody id="recent"></tbody>
+  </table></div>
+  <p id="dashMsg" class="msg" role="alert"></p>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+  // ====== FILL THIS IN (same two values your index.html uses) ======
+  const SUPABASE_URL = "https://byjvaiwrpardpymeicwq.supabase.co";
+  const SUPABASE_ANON_KEY = "PASTE_YOUR_ANON_PUBLIC_KEY_HERE";
+  // NEVER paste the service_role key here.
+  // =================================================================
+
+  const db = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  const $ = id => document.getElementById(id);
+
+  function esc(s){
+    return String(s ?? "").replace(/[&<>"']/g, c =>
+      ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  }
+  function pct(score, total){ return total ? Math.round(score / total * 100) : 0; }
+
+  async function start(){
+    const { data:{ session } } = await db.auth.getSession();
+    if(!session){ $("loginView").hidden = false; $("dashView").hidden = true; return; }
+
+    const { data: me, error } = await db.from("profiles")
+      .select("full_name, role").eq("id", session.user.id).single();
+
+    if(error || !me || me.role !== "teacher"){
+      await db.auth.signOut();
+      $("dashView").hidden = true;
+      $("loginView").hidden = false;
+      $("loginMsg").textContent = "This dashboard is for teachers only.";
+      return;
+    }
+    $("loginView").hidden = true;
+    $("dashView").hidden = false;
+    $("welcome").textContent = "Signed in as " + (me.full_name || "teacher");
+    load();
+  }
+
+  async function load(){
+    $("dashMsg").textContent = "";
+    const [profiles, tests, subs] = await Promise.all([
+      db.from("profiles").select("id, full_name, role"),
+      db.from("tests").select("id, title, subject"),
+      db.from("submissions").select("id, test_id, student_id, score, total_questions, submitted_at")
+        .order("submitted_at", { ascending:false })
+    ]);
+    const err = profiles.error || tests.error || subs.error;
+    if(err){ $("dashMsg").textContent = "Could not load data: " + err.message; return; }
+
+    const names = Object.fromEntries(profiles.data.map(p => [p.id, p.full_name || "Unnamed"]));
+    const testMap = Object.fromEntries(tests.data.map(t => [t.id, t]));
+
+    const students = profiles.data.filter(p => p.role !== "teacher").length;
+    const allPct = subs.data.map(s => pct(s.score, s.total_questions));
+    const avg = allPct.length ? Math.round(allPct.reduce((a,b)=>a+b,0) / allPct.length) : null;
+
+    $("sStudents").textContent = students;
+    $("sTests").textContent = tests.data.length;
+    $("sSubs").textContent = subs.data.length;
+    $("sAvg").textContent = avg === null ? "–" : avg + "%";
+
+    $("perTest").innerHTML = tests.data.length ? tests.data.map(t => {
+      const mine = subs.data.filter(s => s.test_id === t.id);
+      const a = mine.length
+        ? Math.round(mine.reduce((x,s)=>x+pct(s.score,s.total_questions),0) / mine.length) + "%"
+        : "–";
+      return `<tr><td>${esc(t.title)}</td><td>${esc(t.subject)}</td><td>${mine.length}</td><td>${a}</td></tr>`;
+    }).join("") : `<tr><td class="empty" colspan="4">No tests yet.</td></tr>`;
+
+    $("recent").innerHTML = subs.data.length ? subs.data.slice(0,15).map(s => {
+      const t = testMap[s.test_id];
+      const when = s.submitted_at ? new Date(s.submitted_at).toLocaleString() : "";
+      return `<tr><td>${esc(names[s.student_id] || "Unknown")}</td>
+        <td>${esc(t ? t.title : "Deleted test")}</td>
+        <td>${s.score}/${s.total_questions} (${pct(s.score,s.total_questions)}%)</td>
+        <td>${esc(when)}</td></tr>`;
+    }).join("") : `<tr><td class="empty" colspan="4">No submissions yet. They appear here when students finish a test.</td></tr>`;
+  }
+
+  $("loginBtn").addEventListener("click", async () => {
+    $("loginMsg").textContent = "";
+    const { error } = await db.auth.signInWithPassword({
+      email: $("email").value.trim(), password: $("password").value
+    });
+    if(error){ $("loginMsg").textContent = error.message; return; }
+    start();
+  });
+  $("logoutBtn").addEventListener("click", async () => { await db.auth.signOut(); location.reload(); });
+
+  start();
+</script>
+</body>
+</html>
