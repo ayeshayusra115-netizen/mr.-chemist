@@ -1,0 +1,53 @@
+table_schema,table_name,column_name,data_type,is_nullable
+auth,users,instance_id,uuid,YES
+auth,users,id,uuid,NO
+auth,users,aud,character varying,YES
+auth,users,role,character varying,YES
+auth,users,email,character varying,YES
+auth,users,encrypted_password,character varying,YES
+auth,users,email_confirmed_at,timestamp with time zone,YES
+auth,users,invited_at,timestamp with time zone,YES
+auth,users,confirmation_token,character varying,YES
+auth,users,confirmation_sent_at,timestamp with time zone,YES
+auth,users,recovery_token,character varying,YES
+auth,users,recovery_sent_at,timestamp with time zone,YES
+auth,users,email_change_token_new,character varying,YES
+auth,users,email_change,character varying,YES
+auth,users,email_change_sent_at,timestamp with time zone,YES
+auth,users,last_sign_in_at,timestamp with time zone,YES
+auth,users,raw_app_meta_data,jsonb,YES
+auth,users,raw_user_meta_data,jsonb,YES
+auth,users,is_super_admin,boolean,YES
+auth,users,created_at,timestamp with time zone,YES
+auth,users,updated_at,timestamp with time zone,YES
+auth,users,phone,text,YES
+auth,users,phone_confirmed_at,timestamp with time zone,YES
+auth,users,phone_change,text,YES
+auth,users,phone_change_token,character varying,YES
+auth,users,phone_change_sent_at,timestamp with time zone,YES
+auth,users,confirmed_at,timestamp with time zone,YES
+auth,users,email_change_token_current,character varying,YES
+auth,users,email_change_confirm_status,smallint,YES
+auth,users,banned_until,timestamp with time zone,YES
+auth,users,reauthentication_token,character varying,YES
+auth,users,reauthentication_sent_at,timestamp with time zone,YES
+auth,users,is_sso_user,boolean,NO
+auth,users,deleted_at,timestamp with time zone,YES
+auth,users,is_anonymous,boolean,NO
+public,profiles,id,uuid,NO
+public,profiles,full_name,text,YES
+public,profiles,role,text,YES
+public,profiles,created_at,timestamp with time zone,NO
+public,submissions,id,uuid,NO
+public,submissions,test_id,uuid,YES
+public,submissions,student_id,uuid,YES
+public,submissions,answers,jsonb,NO
+public,submissions,score,integer,NO
+public,submissions,total_questions,integer,NO
+public,submissions,submitted_at,timestamp with time zone,NO
+public,tests,id,uuid,NO
+public,tests,title,text,NO
+public,tests,subject,text,YES
+public,tests,questions,jsonb,NO
+public,tests,created_by,uuid,YES
+public,tests,created_at,timestamp with time zone,NO
