@@ -192,14 +192,38 @@ function gradeStoichiometryTest(){if(quizSubmitted)return;const t=topics.find(x=
 function resetQuiz(){showTopic(activeTopic)}
 function mobileMenu(){const m=document.getElementById("mobileMenu");m.style.display=m.style.display==="block"?"none":"block";if(m.style.display==="block")document.getElementById("mobileNav").innerHTML=[["home","⌂ Home"],...Object.entries(names).map(([k,v])=>[k,v])].map(([k,v])=>`<button class="nav" onclick="mobilePage('${k}')">${v}</button>`).join("")}
 function mobilePage(p){mobileMenu();page(p)}
-// SUPABASE CONNECTION
-const SUPABASE_URL = "https://byjvaiwrpardpymeicwq.supabase.co/rest/v1/";
-const SUPABASE_KEY = "sb_publishable_sLfVOMC95OVqGCbj1wLUgA_NXXKb7yu";
-
+  // SUPABASE CONNECTION
 const supabaseClient = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
+  "https://byjvaiwrpardpymeicwq.supabase.co",
+  "sb_publishable_sLfVOMC95OVqGCbj1wLUgA_NXXKb7yu"
 );
-</script>
-</body>
-</html>
+
+// STUDENT SIGN-UP AND LOGIN
+const authBox = document.createElement("div");
+authBox.style.cssText = "max-width:340px;margin:35px auto 0;color:#25231f";
+document.querySelector("#yearScreen .welcome").appendChild(authBox);
+
+function showAuth(user) {
+  if (user) {
+    authBox.innerHTML = `<p>Signed in as <strong id="who"></strong></p>
+      <button class="secondary" onclick="logOut()">Log out</button>`;
+    document.getElementById("who").textContent = user.user_metadata.full_name || user.email;
+    return;
+  }
+  const style = "display:block;width:100%;padding:11px;margin:8px 0;border:1px solid #d7c7a5;border-radius:8px;font:inherit";
+  authBox.innerHTML = `<strong>Student account</strong>
+    <input id="fullName" placeholder="Full name (new students only)" style="${style}">
+    <input id="email" type="email" placeholder="Email" style="${style}">
+    <input id="password" type="password" placeholder="Password (6+ characters)" style="${style}">
+    <button class="goldBtn" onclick="logIn()">Log in</button>
+    <button class="secondary" onclick="signUp()">Create account</button>
+    <p id="authMsg"></p>`;
+}
+
+const val = id => document.getElementById(id).value.trim();
+const say = text => document.getElementById("authMsg").textContent = text;
+
+async function signUp() {
+  if (!val("fullName")) return
+   
+
