@@ -247,6 +247,14 @@ async function logOut() {
 }
 
 supabaseClient.auth.onAuthStateChange((event, session) => showAuth(session?.user));
+
+  // LOGIN REQUIRED TO OPEN A YEAR
+const openYear = enter;
+enter = async function (y) {
+  const { data } = await supabaseClient.auth.getSession();
+  if (data.session) openYear(y);
+  else say("Please log in or create an account first.");
+};
 </script>
 </body>
 </html>
