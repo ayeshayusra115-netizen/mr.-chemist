@@ -223,7 +223,30 @@ function showAuth(user) {
 const val = id => document.getElementById(id).value.trim();
 const say = text => document.getElementById("authMsg").textContent = text;
 
-async function signUp() {
-  if (!val("fullName")) return
-   
 
+async function signUp() {
+  if (!val("fullName")) return say("Please enter your full name.");
+  const { error } = await supabaseClient.auth.signUp({
+    email: val("email"),
+    password: val("password"),
+    options: { data: { full_name: val("fullName") } }
+  });
+  if (error) say(error.message);
+}
+
+async function logIn() {
+  const { error } = await supabaseClient.auth.signInWithPassword({
+    email: val("email"),
+    password: val("password")
+  });
+  if (error) say(error.message);
+}
+
+async function logOut() {
+  await supabaseClient.auth.signOut();
+}
+
+supabaseClient.auth.onAuthStateChange((event, session) => showAuth(session?.user));
+</script>
+</body>
+</html>
